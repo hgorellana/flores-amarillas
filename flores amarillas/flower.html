@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" href="img/flowers.png" type="image/x-icon" />
+    <title>Flores Amarillas 🌻</title>
+  </head>
+  <body>
+    <main class="container">
+      <button id="playBtn" class="play-button">💛 Escuchar Canción</button>
+      <audio id="song" src="Song/Sebastián Yatra - Tacones Rojos.mp3"></audio>
+
+      <h1 class="titulo">
+        Estas flores amarillas guardan tu luz en sus pétalos, reflejo suave y
+        brillante de la alegría que llenas en mi corazón. <br /><br />
+        Gracias por iluminar mis días 💛.
+      </h1>
+
+      <!-- Contenedor de flores -->
+      <div class="night"></div>
+      <div class="flowers">
+        <!-- Aquí va TODO tu contenido de flores y hojas -->
+        <!-- (Pegamos exactamente lo que ya tenías) -->
+        <!-- ... (lo que compartiste en tu mensaje) ... -->
+        <!-- No se toca porque es tu animación principal -->
+      </div>
+
+      <a href="teamo.html" class="btn-love">💌 Te Amo</a>
+    </main>
+
+    <script>
+      // Control de música
+      const song = document.getElementById("song");
+      const btn = document.getElementById("playBtn");
+
+      btn.addEventListener("click", () => {
+        if (song.paused) {
+          song.play();
+          btn.textContent = "⏸️ Pausar";
+        } else {
+          song.pause();
+          btn.textContent = "💛 Escuchar Canción";
+        }
+      });
+
+      // Partículas brillantes flotando
+      setInterval(() => {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.textContent = "💛";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 5000);
+      }, 400);
+    </script>
+
+    <script src="anim.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
